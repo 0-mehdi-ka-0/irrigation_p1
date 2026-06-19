@@ -642,11 +642,21 @@ export const slides: Slide[] = [
         <div className="h-full flex flex-col px-16 py-10">
           <SectionTitle kicker="Validation" title="Expected Outcomes & Performance Metrics" icon={CheckCircle2} />
           <div className="grid grid-cols-3 gap-5 flex-1">
-            <Card className="bg-emerald text-white flex flex-col items-center justify-center text-center row-span-2">
-              <div className="text-6xl mb-4">💧</div>
-              <div className="text-6xl font-extrabold">≥ 35%</div>
-              <div className="text-xl font-bold mt-2">Water Savings</div>
-              <div className="text-sm opacity-90 mt-1">vs traditional irrigation</div>
+            <Card className="bg-emerald text-white flex flex-col items-center justify-center text-center row-span-2 overflow-hidden relative p-0">
+              <img
+                src={slideWater}
+                alt="Drip irrigation watering a young plant in soil"
+                width={768}
+                height={768}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover opacity-30"
+              />
+              <div className="relative z-10 flex flex-col items-center justify-center p-6">
+                <div className="text-6xl mb-4">💧</div>
+                <div className="text-6xl font-extrabold">≥ 35%</div>
+                <div className="text-xl font-bold mt-2">Water Savings</div>
+                <div className="text-sm opacity-90 mt-1">vs traditional irrigation</div>
+              </div>
             </Card>
             {small.map((m, i) => (
               <Card key={i} className="flex flex-col justify-center">
