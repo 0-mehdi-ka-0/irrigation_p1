@@ -91,6 +91,13 @@ export const slides: Slide[] = [
     id: 1,
     render: () => (
       <div className="relative h-full flex flex-col items-center justify-center text-center px-16 overflow-hidden">
+        <img
+          src={slideHero}
+          alt="Smart irrigation field with IoT sensors and solar panel"
+          width={1280}
+          height={768}
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-emerald/10" />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-[600px] h-[600px] rounded-full border border-emerald/20 ripple" />
