@@ -193,7 +193,17 @@ export const slides: Slide[] = [
       ];
       return (
         <div className="h-full flex flex-col px-16 py-12">
-          <SectionTitle kicker="01 · History" title="Historical Evolution of Irrigation" icon={History} />
+          <div className="flex items-center justify-between gap-6">
+            <SectionTitle kicker="01 · History" title="Historical Evolution of Irrigation" icon={History} />
+            <img
+              src={slideHistory}
+              alt="Ancient irrigation canals and earthen water channels"
+              width={768}
+              height={768}
+              loading="lazy"
+              className="w-40 h-28 object-cover rounded-xl border border-border shadow-[var(--shadow-card)] shrink-0"
+            />
+          </div>
           <div className="relative flex-1 flex items-center">
             <div className="absolute left-0 right-0 top-1/2 h-1 bg-gradient-to-r from-emerald/20 via-emerald to-emerald/20 rounded-full" />
             <div className="relative grid grid-cols-9 gap-2 w-full">
