@@ -63,9 +63,22 @@ const quad = (
   kicker: string,
   title: string,
   cards: { h: string; items: string[] }[],
+  img?: { src: string; alt: string },
 ) => (
   <div className="h-full flex flex-col px-16 py-10">
-    <SectionTitle kicker={kicker} title={title} icon={Layers} />
+    <div className="flex items-center justify-between gap-6">
+      <SectionTitle kicker={kicker} title={title} icon={Layers} />
+      {img && (
+        <img
+          src={img.src}
+          alt={img.alt}
+          width={768}
+          height={768}
+          loading="lazy"
+          className="w-40 h-28 object-cover rounded-xl border border-border shadow-[var(--shadow-card)] shrink-0"
+        />
+      )}
+    </div>
     <div className="grid grid-cols-2 gap-5 flex-1">
       {cards.map((c, i) => (
         <Card key={i} className="flex flex-col">
