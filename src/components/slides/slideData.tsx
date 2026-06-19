@@ -11,6 +11,10 @@ import {
   AlertTriangle,
   BookOpen,
 } from "lucide-react";
+import slideHero from "@/assets/slide-hero.jpg";
+import slideHistory from "@/assets/slide-history.jpg";
+import slidePlant from "@/assets/slide-plant.jpg";
+import slideWater from "@/assets/slide-water.jpg";
 
 export type Slide = {
   id: number;
