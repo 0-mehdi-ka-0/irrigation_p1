@@ -11,6 +11,10 @@ import {
   AlertTriangle,
   BookOpen,
 } from "lucide-react";
+import slideHero from "@/assets/slide-hero.jpg";
+import slideHistory from "@/assets/slide-history.jpg";
+import slidePlant from "@/assets/slide-plant.jpg";
+import slideWater from "@/assets/slide-water.jpg";
 
 export type Slide = {
   id: number;
@@ -59,9 +63,22 @@ const quad = (
   kicker: string,
   title: string,
   cards: { h: string; items: string[] }[],
+  img?: { src: string; alt: string },
 ) => (
   <div className="h-full flex flex-col px-16 py-10">
-    <SectionTitle kicker={kicker} title={title} icon={Layers} />
+    <div className="flex items-center justify-between gap-6">
+      <SectionTitle kicker={kicker} title={title} icon={Layers} />
+      {img && (
+        <img
+          src={img.src}
+          alt={img.alt}
+          width={768}
+          height={768}
+          loading="lazy"
+          className="w-40 h-28 object-cover rounded-xl border border-border shadow-[var(--shadow-card)] shrink-0"
+        />
+      )}
+    </div>
     <div className="grid grid-cols-2 gap-5 flex-1">
       {cards.map((c, i) => (
         <Card key={i} className="flex flex-col">
@@ -87,6 +104,13 @@ export const slides: Slide[] = [
     id: 1,
     render: () => (
       <div className="relative h-full flex flex-col items-center justify-center text-center px-16 overflow-hidden">
+        <img
+          src={slideHero}
+          alt="Smart irrigation field with IoT sensors and solar panel"
+          width={1280}
+          height={768}
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-emerald/10" />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-[600px] h-[600px] rounded-full border border-emerald/20 ripple" />
@@ -182,7 +206,17 @@ export const slides: Slide[] = [
       ];
       return (
         <div className="h-full flex flex-col px-16 py-12">
-          <SectionTitle kicker="01 · History" title="Historical Evolution of Irrigation" icon={History} />
+          <div className="flex items-center justify-between gap-6">
+            <SectionTitle kicker="01 · History" title="Historical Evolution of Irrigation" icon={History} />
+            <img
+              src={slideHistory}
+              alt="Ancient irrigation canals and earthen water channels"
+              width={768}
+              height={768}
+              loading="lazy"
+              className="w-40 h-28 object-cover rounded-xl border border-border shadow-[var(--shadow-card)] shrink-0"
+            />
+          </div>
           <div className="relative flex-1 flex items-center">
             <div className="absolute left-0 right-0 top-1/2 h-1 bg-gradient-to-r from-emerald/20 via-emerald to-emerald/20 rounded-full" />
             <div className="relative grid grid-cols-9 gap-2 w-full">
@@ -529,7 +563,7 @@ export const slides: Slide[] = [
         { h: "Sensors & Tools", items: ["Leaf wetness sensor", "NDVI camera module", "Chlorophyll meter", "Thermal infrared camera (canopy temp)"] },
         { h: "Parameters Measured", items: ["Leaf water potential (stress indicator)", "Canopy temperature", "NDVI index (0.0 to 1.0)", "Visible disease symptoms"] },
         { h: "Output", items: ["Plant health score (0–100 composite)", "Irrigation urgency flag (Normal/Stressed/Critical)", "Disease alert (early warning)"] },
-      ]),
+      ], { src: slidePlant, alt: "Crop leaf with water droplets and plant health camera sensor" }),
   },
 
   // 12 MODULE 4 IRRIGATION CONTROL
@@ -608,11 +642,21 @@ export const slides: Slide[] = [
         <div className="h-full flex flex-col px-16 py-10">
           <SectionTitle kicker="Validation" title="Expected Outcomes & Performance Metrics" icon={CheckCircle2} />
           <div className="grid grid-cols-3 gap-5 flex-1">
-            <Card className="bg-emerald text-white flex flex-col items-center justify-center text-center row-span-2">
-              <div className="text-6xl mb-4">💧</div>
-              <div className="text-6xl font-extrabold">≥ 35%</div>
-              <div className="text-xl font-bold mt-2">Water Savings</div>
-              <div className="text-sm opacity-90 mt-1">vs traditional irrigation</div>
+            <Card className="bg-emerald text-white flex flex-col items-center justify-center text-center row-span-2 overflow-hidden relative p-0">
+              <img
+                src={slideWater}
+                alt="Drip irrigation watering a young plant in soil"
+                width={768}
+                height={768}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover opacity-30"
+              />
+              <div className="relative z-10 flex flex-col items-center justify-center p-6">
+                <div className="text-6xl mb-4">💧</div>
+                <div className="text-6xl font-extrabold">≥ 35%</div>
+                <div className="text-xl font-bold mt-2">Water Savings</div>
+                <div className="text-sm opacity-90 mt-1">vs traditional irrigation</div>
+              </div>
             </Card>
             {small.map((m, i) => (
               <Card key={i} className="flex flex-col justify-center">
