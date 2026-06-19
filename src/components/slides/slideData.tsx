@@ -563,7 +563,7 @@ export const slides: Slide[] = [
         { h: "Sensors & Tools", items: ["Leaf wetness sensor", "NDVI camera module", "Chlorophyll meter", "Thermal infrared camera (canopy temp)"] },
         { h: "Parameters Measured", items: ["Leaf water potential (stress indicator)", "Canopy temperature", "NDVI index (0.0 to 1.0)", "Visible disease symptoms"] },
         { h: "Output", items: ["Plant health score (0–100 composite)", "Irrigation urgency flag (Normal/Stressed/Critical)", "Disease alert (early warning)"] },
-      ]),
+      ], { src: slidePlant, alt: "Crop leaf with water droplets and plant health camera sensor" }),
   },
 
   // 12 MODULE 4 IRRIGATION CONTROL
